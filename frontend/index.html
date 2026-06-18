@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>医养床位预约管理</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>医养床位预约管理</h1>
+      <p>床位预占、分段审批、押金确认和历史留痕</p>
+    </div>
+    <label class="role-picker">
+      当前角色
+      <select id="roleSelect">
+        <option value="family">家属</option>
+        <option value="reception">接待员</option>
+        <option value="nurse">护士长</option>
+        <option value="finance">财务</option>
+        <option value="director">院长</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="layout">
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <section class="workspace">
+      <aside class="panel new-panel">
+        <div class="panel-title">
+          <h2>新建预约</h2>
+          <span>家属入口</span>
+        </div>
+        <form id="reservationForm">
+          <label>申请人
+            <input name="applicantName" value="Chen Lan" required>
+          </label>
+          <label>联系电话
+            <input name="applicantPhone" value="13800000009" required>
+          </label>
+          <label>入住老人
+            <input name="elderName" value="Chen Shufen" required>
+          </label>
+          <label>年龄
+            <input name="elderAge" type="number" min="55" max="110" value="76" required>
+          </label>
+          <label>护理等级
+            <select name="careLevel">
+              <option value="low">低护理</option>
+              <option value="medium" selected>中护理</option>
+              <option value="high">高护理</option>
+            </select>
+          </label>
+          <label>押金
+            <input name="depositAmount" type="number" value="3000" min="0">
+          </label>
+          <label>附件名称
+            <input name="attachmentNames" value="id-card.jpg,health-report.pdf" required>
+          </label>
+          <button type="submit">提交并占床</button>
+        </form>
+      </aside>
+
+      <section class="panel list-panel">
+        <div class="panel-title">
+          <h2>预约列表</h2>
+          <button id="refreshBtn" type="button">刷新</button>
+        </div>
+        <div class="reservation-list" id="reservationList"></div>
+      </section>
+    </section>
+
+    <section class="panel beds-panel">
+      <div class="panel-title">
+        <h2>床位资源</h2>
+        <span>可用、预占、入住实时同步</span>
+      </div>
+      <div class="bed-grid" id="bedGrid"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="./app.js"></script>
+</body>
+</html>

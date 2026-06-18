@@ -1,0 +1,148 @@
+{
+  "beds": [
+    {
+      "id": "bed-101-a",
+      "room": "101",
+      "code": "101-A",
+      "careLevel": "low",
+      "status": "available",
+      "reservationId": null,
+      "updatedAt": "2026-06-18T08:00:00.000Z"
+    },
+    {
+      "id": "bed-101-b",
+      "room": "101",
+      "code": "101-B",
+      "careLevel": "medium",
+      "status": "reserved",
+      "reservationId": "res-1001",
+      "updatedAt": "2026-06-18T08:20:00.000Z"
+    },
+    {
+      "id": "bed-102-a",
+      "room": "102",
+      "code": "102-A",
+      "careLevel": "medium",
+      "status": "occupied",
+      "reservationId": "res-1002",
+      "updatedAt": "2026-06-18T08:25:00.000Z"
+    },
+    {
+      "id": "bed-201-a",
+      "room": "201",
+      "code": "201-A",
+      "careLevel": "high",
+      "status": "available",
+      "reservationId": null,
+      "updatedAt": "2026-06-18T08:00:00.000Z"
+    },
+    {
+      "id": "bed-201-b",
+      "room": "201",
+      "code": "201-B",
+      "careLevel": "high",
+      "status": "maintenance",
+      "reservationId": null,
+      "updatedAt": "2026-06-18T08:00:00.000Z"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "res-1001",
+      "applicantName": "Zhang Mei",
+      "applicantPhone": "13800000001",
+      "elderName": "Li Guoqing",
+      "elderAge": 78,
+      "careLevel": "medium",
+      "bedId": "bed-101-b",
+      "depositAmount": 3000,
+      "status": "submitted",
+      "rejectReason": "",
+      "attachments": [
+        {
+          "id": "att-1001-a",
+          "name": "id-card.jpg",
+          "kind": "identity",
+          "uploadedAt": "2026-06-18T08:10:00.000Z"
+        },
+        {
+          "id": "att-1001-b",
+          "name": "health-report.pdf",
+          "kind": "health",
+          "uploadedAt": "2026-06-18T08:11:00.000Z"
+        }
+      ],
+      "history": [
+        {
+          "id": "his-1001-a",
+          "actorRole": "family",
+          "actorName": "Zhang Mei",
+          "action": "submit",
+          "fromStatus": null,
+          "toStatus": "submitted",
+          "note": "提交床位预约并预占 101-B",
+          "createdAt": "2026-06-18T08:20:00.000Z"
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-06-18T08:10:00.000Z",
+      "updatedAt": "2026-06-18T08:20:00.000Z"
+    },
+    {
+      "id": "res-1002",
+      "applicantName": "Wang Qiang",
+      "applicantPhone": "13800000002",
+      "elderName": "Wang Shuying",
+      "elderAge": 83,
+      "careLevel": "medium",
+      "bedId": "bed-102-a",
+      "depositAmount": 3000,
+      "status": "deposit_confirmed",
+      "rejectReason": "",
+      "attachments": [
+        {
+          "id": "att-1002-a",
+          "name": "deposit-receipt.pdf",
+          "kind": "deposit",
+          "uploadedAt": "2026-06-18T08:23:00.000Z"
+        }
+      ],
+      "history": [
+        {
+          "id": "his-1002-a",
+          "actorRole": "reception",
+          "actorName": "Front Desk A",
+          "action": "approve",
+          "fromStatus": "submitted",
+          "toStatus": "reception_approved",
+          "note": "资料齐全，进入护理评估",
+          "createdAt": "2026-06-17T06:00:00.000Z"
+        },
+        {
+          "id": "his-1002-b",
+          "actorRole": "nurse",
+          "actorName": "Head Nurse",
+          "action": "approve",
+          "fromStatus": "reception_approved",
+          "toStatus": "nurse_approved",
+          "note": "护理等级确认为 medium",
+          "createdAt": "2026-06-17T07:00:00.000Z"
+        },
+        {
+          "id": "his-1002-c",
+          "actorRole": "finance",
+          "actorName": "Finance A",
+          "action": "confirm_deposit",
+          "fromStatus": "nurse_approved",
+          "toStatus": "deposit_confirmed",
+          "note": "押金已确认，床位转为入住",
+          "createdAt": "2026-06-18T08:25:00.000Z"
+        }
+      ],
+      "version": 3,
+      "createdAt": "2026-06-17T03:20:00.000Z",
+      "updatedAt": "2026-06-18T08:25:00.000Z"
+    }
+  ],
+  "nextReservationNumber": 1003
+}
